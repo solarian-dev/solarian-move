@@ -1,0 +1,42 @@
+# How often this skill polls for the exclusive-move timeout. The module
+# owns the path (moveJ / moveL); this only decides when to finish().
+frequency: 10
+
+# Poses for MoveSkill: pose name -> module -> actuator target.
+#
+# params["pose"] is either a name looked up here
+# (poses[name][params["arm"]], and gripper if present) or an inline dict
+# of joint / Cartesian values for the arm. A pose is the skill's
+# vocabulary, not a module's, so the values live here and the modules
+# stay ignorant of what "home" means.
+#
+# Add a pose by name, then start the skill with that name:
+#   MoveSkill(params={"pose": "home", "arm": "right_arm", "gripper": "right_gripper"})
+#
+# Arm joints are in the normalized [-100, 100] joint space (0 == mid-range);
+# the module converts them to radians via its IK joint limits. Gripper values
+# are mm of fingertip aperture. Both are calibration numbers — they belong to
+# this robot's geometry, not to the code.
+poses:
+    # Tucked, arm folded back over the base.
+    home:
+        right_arm:
+            shoulder_pan: 0.0
+            shoulder_lift: -65.0
+            elbow_flex: 92.0
+            wrist_flex: 9.5
+            wrist_yaw: 0.0
+            wrist_roll: 0.0
+        right_gripper:
+            gripper: 85.0
+    # Lowered to the table, jaws open, ready to be handed something.
+    ground:
+        right_arm:
+            shoulder_pan: 0.0
+            shoulder_lift: 54.67
+            elbow_flex: 45.57
+            wrist_flex: -39.15
+            wrist_yaw: 0.0
+            wrist_roll: 0.0
+        right_gripper:
+            gripper: 85.0

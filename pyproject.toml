@@ -1,0 +1,26 @@
+[project]
+name = "solarian-move-skill"
+version = "0.1.0"
+description = "Move a robot to a named pose. Poses live in the project's conf/move.yaml."
+authors = [
+    {name = "Solarian Contributors", email = "solarian@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "solarian>=0.1.0",
+    "pyyaml",
+]
+
+[project.entry-points."solarian.skills"]
+move = "solarian_move_skill.skill:MoveSkill"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["solarian_move_skill*"]
+
+[tool.setuptools.package-data]
+solarian_move_skill = ["templates/move.yaml"]

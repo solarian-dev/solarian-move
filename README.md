@@ -1,0 +1,37 @@
+# solarian-move-skill
+
+Move a robot to a named pose. The pose names and joint values live in the project's `conf/move.yaml`, not in the skill.
+
+## Install
+
+From a Solarian project:
+
+```bash
+solarian install solarian-move-skill
+```
+
+That installs the package into the current Python environment, adds it to `pyproject.toml`, and copies `templates/move.yaml` to `conf/move.yaml` when that file is not already there. An unpublished checkout installs the same way from a path:
+
+```bash
+solarian install plugins/solarian-move-skill
+```
+
+## Use
+
+Add a pose under `poses:` in `conf/move.yaml`, then start the skill with that name:
+
+```python
+from solarian_move_skill import MoveSkill
+
+self.start_skill(
+    MoveSkill(
+        params={
+            "pose": "home",
+            "arm": "right_arm",
+            "gripper": "right_gripper",
+        }
+    )
+)
+```
+
+`pose` may be any key in that file. Arm values are normalized joint targets in `[-100, 100]`; gripper values are millimetres of aperture. `pose` may also be an inline dict of joint or Cartesian values for the arm.
