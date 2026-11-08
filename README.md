@@ -1,6 +1,6 @@
 # solarian-move-skill
 
-Move a robot to a named pose. The pose names and joint values live in the project's `conf/move.yaml`, not in the skill.
+Move a robot to a named pose. The pose names and joint values live in the project's `conf/skills/move.yaml`, not in the skill.
 
 ## Install
 
@@ -10,7 +10,7 @@ From a Solarian project:
 solarian install solarian-move-skill
 ```
 
-That installs the package into the current Python environment, adds it to `pyproject.toml`, and copies `templates/move.yaml` to `conf/move.yaml` when that file is not already there. An unpublished checkout installs the same way from a path:
+That installs the package into the current Python environment, adds it to `pyproject.toml`, and copies `templates/move.yaml` to `conf/skills/move.yaml` when that file is not already there. An unpublished checkout installs the same way from a path:
 
 ```bash
 solarian install plugins/solarian-move-skill
@@ -18,7 +18,7 @@ solarian install plugins/solarian-move-skill
 
 ## Use
 
-Add a pose under `poses:` in `conf/move.yaml`, then start the skill with that name:
+Add a pose under `poses:` in `conf/skills/move.yaml`, then start the skill with that name:
 
 ```python
 from solarian_move_skill import MoveSkill

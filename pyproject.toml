@@ -1,7 +1,7 @@
 [project]
 name = "solarian-move-skill"
 version = "0.1.0"
-description = "Move a robot to a named pose. Poses live in the project's conf/move.yaml."
+description = "Move a robot to a named pose. Poses live in the project's conf/skills/move.yaml."
 authors = [
     {name = "Solarian Contributors", email = "solarian@example.com"}
 ]
@@ -23,4 +23,4 @@ build-backend = "setuptools.build_meta"
 include = ["solarian_move_skill*"]
 
 [tool.setuptools.package-data]
-solarian_move_skill = ["templates/move.yaml"]
+solarian_move_skill = ["templates/skills/move.yaml"]
