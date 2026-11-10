@@ -35,3 +35,9 @@ self.start_skill(
 ```
 
 `pose` may be any key in that file. Arm values are normalized joint targets in `[-100, 100]`; gripper values are millimetres of aperture. `pose` may also be an inline dict of joint or Cartesian values for the arm.
+
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 PrimaryKey Inc. See [NOTICE](NOTICE).
+
+Solarian and the Solarian logo are trademarks of PrimaryKey Inc. See the [trademark policy](https://github.com/solarian-dev/solarian/blob/main/TRADEMARKS.md).
