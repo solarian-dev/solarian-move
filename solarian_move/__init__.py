@@ -4,6 +4,6 @@
 ``solarian install`` copies ``templates/skills/move.yaml`` there the first time.
 """
 
-from solarian_move_skill.skill import Arrival, MoveSkill
+from solarian_move.skill import Arrival, MoveSkill
 
 __all__ = ["Arrival", "MoveSkill"]

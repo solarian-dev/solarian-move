@@ -27,7 +27,7 @@ poses:
 
 def test_a_named_pose_is_read_from_the_project_file(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     skill = MoveSkill(
         params={"pose": "home", "arm": "right_arm", "gripper": "right_gripper"}
@@ -41,7 +41,7 @@ def test_a_named_pose_is_read_from_the_project_file(tmp_path, monkeypatch):
 
 def test_a_pose_name_the_config_does_not_have_is_refused(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     skill = MoveSkill(params={"pose": "nowhere", "arm": "right_arm"})
     with pytest.raises(KeyError, match="nowhere"):
@@ -55,7 +55,7 @@ def _arm_at(pose):
 
 def test_a_delta_moves_from_the_measured_pose_clipped_per_axis(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     skill = MoveSkill(
         observations=_arm_at([0.2, 0.0, 0.1, 0.0, 0.0, 0.0]),
@@ -72,7 +72,7 @@ def test_a_delta_moves_from_the_measured_pose_clipped_per_axis(tmp_path, monkeyp
 
 def test_a_delta_with_no_arm_pose_fails_after_the_timeout(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     skill = MoveSkill(params={"delta": {"z": 0.05}, "arm": "right_arm", "timeout_s": 0.0})
     skill.setup()
@@ -82,7 +82,7 @@ def test_a_delta_with_no_arm_pose_fails_after_the_timeout(tmp_path, monkeypatch)
 
 def test_gripper_mm_sets_the_aperture_alone(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     skill = MoveSkill(params={"gripper_mm": 30, "arm": "right_arm", "gripper": "right_gripper"})
     assert skill._targets() == {"right_gripper": {"gripper": 30.0}}
@@ -90,7 +90,7 @@ def test_gripper_mm_sets_the_aperture_alone(tmp_path, monkeypatch):
 
 def test_the_tool_spec_offers_what_the_binding_names(tmp_path, monkeypatch):
     _pose_file(tmp_path, monkeypatch)
-    from solarian_move_skill import MoveSkill
+    from solarian_move import MoveSkill
 
     bound = {"arm": "right_arm", "gripper": "right_gripper"}
     poses = MoveSkill.tool_spec(bound)
