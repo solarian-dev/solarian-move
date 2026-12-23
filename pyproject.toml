@@ -1,7 +1,7 @@
 [project]
 name = "solarian-move"
-version = "0.1.0"
-description = "Move a robot to a named pose. Poses live in the project's conf/skills/move.yaml."
+version = "0.2.0"
+description = "Move a robot to a named pose, and play named gestures of timed joint keyframes. Poses and gestures live in the project's conf/skills."
 authors = [
     {name = "Raul Garreta", email = "raul@solarian.dev"}
 ]
@@ -11,11 +11,16 @@ classifiers = ["License :: OSI Approved :: Apache Software License"]
 requires-python = ">=3.10"
 dependencies = [
     "solarian>=0.5.0",
+    "numpy",
     "pyyaml",
 ]
 
 [project.entry-points."solarian.skills"]
 move = "solarian_move.skill:MoveSkill"
+gesture = "solarian_move.gesture:GestureSkill"
+
+[project.entry-points."solarian.commands"]
+play-gestures = "solarian_move.commands.play_gestures:PlayGesturesCommand"
 
 [build-system]
 requires = ["setuptools>=61.0"]
@@ -24,5 +29,6 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["solarian_move*"]
 
+# `solarian agent sync` adds agent/AGENTS.md to each project's agent files.
 [tool.setuptools.package-data]
-solarian_move = ["templates/skills/move.yaml"]
+solarian_move = ["templates/skills/move.yaml", "gesture.yaml", "agent/*.md"]
