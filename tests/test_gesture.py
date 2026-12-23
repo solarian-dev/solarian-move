@@ -131,6 +131,26 @@ def test_a_streamed_arm_follows_a_path_from_where_it_stands(skill_config, gestur
     assert skill.finished
 
 
+def test_a_gesture_streams_its_own_modules_and_the_rest_keep_joint_moves(skill_config, gestures):
+    (skill_config / "gesture.yaml").write_text(
+        GESTURES + "  flowing:\n    streamed: [right_arm]\n    follow_through_s: {elbow: 0.2}\n    keyframes:\n"
+        "      - {duration_s: 1.0, right_arm: {elbow: -50.0}}\n",
+        encoding="utf-8",
+    )
+    arm = Buffer({"elbow": SimpleNamespace(value=0.0)})
+    flowing = GestureSkill(observations={"right_arm": arm}, params={"arm": "right_arm", "gesture": "flowing"})
+    flowing.setup()
+    wave = GestureSkill(observations={"right_arm": arm}, params={"arm": "right_arm", "gesture": "wave"})
+    wave.setup()
+
+    assert flowing.control_step(0.05).data["right_arm"]["action_type"] == ActionType.SERVO_J
+    assert wave.control_step(0.05).data["right_arm"]["action_type"] == ActionType.MOVE_J
+    assert GestureSkill.tool_spec({"arm": "right_arm"})["max_duration_s"] == pytest.approx(1.5 + 5.0)
+    assert gesture_module.gesture_duration_s(
+        {"follow_through_s": {"elbow": 0.2}, "keyframes": [{"duration_s": 1.0}]}, {},
+    ) == pytest.approx(1.2)
+
+
 def test_a_gestures_own_speed_wins(skill_config, gestures):
     (skill_config / "gesture.yaml").write_text(
         GESTURES + "  slow:\n    speed: 0.5\n    keyframes:\n      - {duration_s: 1.0, head: {pitch: 10.0}}\n",

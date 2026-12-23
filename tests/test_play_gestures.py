@@ -147,6 +147,10 @@ def test_an_interrupted_run_plays_nothing_more_and_unmutes():
     assert controller.log[-1] == ("voice", "MUTE", {"muted": False})
 
 
+def test_the_gesture_lines_are_not_drawn_over_by_the_status_table():
+    assert PlayGesturesCommand.status_board is False
+
+
 def test_no_option_is_named_after_a_conf_folder():
     # The CLI seeds each option as `+<name>=null`, which Hydra reads as a
     # config group override when conf/<name>/ exists.

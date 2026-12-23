@@ -12,6 +12,15 @@ from solarian.core.skill import Skill, written_modules
 from solarian_move.keyframes import KeyframePlayer
 
 
+def gesture_duration_s(entry: Mapping[str, Any], cfg: Mapping[str, Any]) -> float:
+    """How long ``entry`` plays: its keyframes, then the longest follow-through it trails by."""
+    follow_through = entry.get("follow_through_s", cfg.get("follow_through_s")) or {}
+    return (
+        sum(float(frame.get("duration_s", 1.0)) for frame in entry.get("keyframes") or ())
+        + max((float(s) for s in follow_through.values()), default=0.0)
+    )
+
+
 class GestureSkill(Skill):
     """Play ``params["gesture"]`` on ``params["arm"]``, keyframe by keyframe.
 
@@ -31,7 +40,8 @@ class GestureSkill(Skill):
     :class:`~solarian_move.keyframes.KeyframePlayer`. A module the file lists
     in ``streamed`` follows one smooth path through its keyframes instead,
     delayed joint by joint by ``follow_through_s``. The skill ends after the
-    last keyframe's duration. A gesture's ``speed`` overrides the file's. Only
+    last keyframe's duration. A gesture's ``speed``, ``streamed`` and
+    ``follow_through_s`` override the file's. Only
     gestures with a ``description`` are offered to the agent; the others
     (variants, the ones body language plays while talking) are played by name.
 
@@ -75,11 +85,8 @@ class GestureSkill(Skill):
             "properties": {"gesture": {"type": "string", "enum": list(gestures)}},
             "required": ["gesture"],
         }
-        follow_through = max((float(s) for s in (cls.load_config().get("follow_through_s") or {}).values()), default=0.0)
-        spec["max_duration_s"] = max(
-            (sum(float(f.get("duration_s", 1.0)) for f in entry["keyframes"]) for entry in gestures.values()),
-            default=0.0,
-        ) + follow_through + 5.0
+        cfg = cls.load_config()
+        spec["max_duration_s"] = max((gesture_duration_s(entry, cfg) for entry in gestures.values()), default=0.0) + 5.0
         return spec
 
     def commanded_module_names(self) -> set[str]:
@@ -106,7 +113,9 @@ class GestureSkill(Skill):
             entry = gestures[name]
             self._player = KeyframePlayer(
                 entry["keyframes"], modules, entry.get("speed", self._speed), now,
-                streamed=self._streamed, follow_through_s=self._follow_through_s, observations=self.observations,
+                streamed=entry.get("streamed", self._streamed),
+                follow_through_s=entry.get("follow_through_s", self._follow_through_s),
+                observations=self.observations,
             )
         if self._player.finished(now):
             self.finish()

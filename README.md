@@ -58,7 +58,7 @@ self.start_skill(GestureSkill(params={"arm": "right_arm", "gesture": "wave"}))
 self.start_skill(GestureSkill(params={"modules": ["right_arm", "left_arm", "head"], "gesture": "wave"}))
 ```
 
-Modules listed in `streamed` follow one smooth path through their keyframes instead of a joint move per keyframe; `follow_through_s` delays joints by name. The skill runs on the robot.
+Modules listed in `streamed` follow one smooth path through their keyframes instead of a joint move per keyframe; `follow_through_s` delays joints by name. A gesture can set its own `streamed` and `follow_through_s`, overriding the file's. The skill runs on the robot.
 
 To watch every gesture one by one, with its name printed and said by the voice, stop `solarian run-controller` and run:
 

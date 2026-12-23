@@ -20,7 +20,7 @@ from solarian.cli import BaseCommand, CommandRegistry
 from solarian.cli.base import listed
 from solarian.utils import get_class, setup_process_logging
 
-from solarian_move.gesture import GestureSkill
+from solarian_move.gesture import GestureSkill, gesture_duration_s
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +57,6 @@ def plan(
     unknown = [name for name in only or () if name not in gestures]
     if unknown:
         raise SystemExit(f"No gesture {', '.join(unknown)} in conf/skills/gesture.yaml; known: {', '.join(gestures)}")
-    follow_through = max((float(s) for s in (cfg.get("follow_through_s") or {}).values()), default=0.0)
     planned = []
     for name, entry in gestures.items():
         if only and name not in only:
@@ -66,8 +65,7 @@ def plan(
         named = list(dict.fromkeys(key for frame in keyframes for key in frame if key != "duration_s"))
         bound = [m for m in named if m in robot_modules and (not modules or m in modules)]
         if bound:
-            duration = sum(float(frame.get("duration_s", 1.0)) for frame in keyframes) + follow_through
-            planned.append(Planned(name, bound, duration))
+            planned.append(Planned(name, bound, gesture_duration_s(entry, cfg)))
     return planned
 
 
@@ -170,6 +168,7 @@ class _Session:
 @CommandRegistry.register("play-gestures", "controller")
 class PlayGesturesCommand(BaseCommand):
     category = "Controller"
+    status_board = False
     help = "Play every gesture in conf/skills/gesture.yaml one by one, saying its name, to watch how each moves."
     description = """
     Runs on the controller host, with the robot and the relay up. Stop
