@@ -190,7 +190,7 @@ class PlayGesturesCommand(BaseCommand):
     """
     params = {
         "gestures": "A list of gestures to play, [nod,wave] (default: all, in the file's order).",
-        "modules": "A list of modules to play them on, [right_arm] (default: every module each gesture names).",
+        "on_modules": "A list of modules to play them on, [right_arm] (default: every module each gesture names).",
         "pause_s": "Seconds between one gesture's end and the next one's name (default: 2.0).",
         "say_lead_s": "Seconds between saying a gesture's name and starting it (default: 1.0).",
         "say": "Have the voice say each name (default: true).",
@@ -198,7 +198,7 @@ class PlayGesturesCommand(BaseCommand):
     examples = (
         "solarian play-gestures -d a3_laptop_wifi",
         "solarian play-gestures -d a3_laptop_wifi 'gestures=[nod,wave]'",
-        "solarian play-gestures -d a3_laptop_wifi modules=right_arm pause_s=4",
+        "solarian play-gestures -d a3_laptop_wifi on_modules=right_arm pause_s=4",
         "solarian play-gestures -d localhost say=false",
     )
 
@@ -212,7 +212,7 @@ class PlayGesturesCommand(BaseCommand):
             return default if value is None else value
 
         only = listed(option("gestures", [])) or None
-        modules = listed(option("modules", [])) or None
+        modules = listed(option("on_modules", [])) or None
         robot_modules, voice = robot_module_names(get_class(settings.ROBOT_CLASS))
         planned = plan(GestureSkill.load_config(), robot_modules, only=only, modules=modules)
         if not planned:

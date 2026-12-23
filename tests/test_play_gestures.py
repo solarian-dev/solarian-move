@@ -147,6 +147,12 @@ def test_an_interrupted_run_plays_nothing_more_and_unmutes():
     assert controller.log[-1] == ("voice", "MUTE", {"muted": False})
 
 
+def test_no_option_is_named_after_a_conf_folder():
+    # The CLI seeds each option as `+<name>=null`, which Hydra reads as a
+    # config group override when conf/<name>/ exists.
+    assert not set(PlayGesturesCommand.params) & {"modules", "skills", "deployment", "controller", "robot"}
+
+
 def test_the_command_documents_itself_as_the_cli_requires():
     cmd = PlayGesturesCommand()
     assert cmd.help and cmd.description.strip() and cmd.category

@@ -64,7 +64,7 @@ To watch every gesture one by one, with its name printed and said by the voice, 
 
 ```bash
 solarian play-gestures -d <deployment>
-solarian play-gestures -d <deployment> 'gestures=[nod,wave]' modules=right_arm
+solarian play-gestures -d <deployment> 'gestures=[nod,wave]' on_modules=right_arm
 ```
 
 ## License
