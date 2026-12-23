@@ -176,7 +176,8 @@ class PlayGesturesCommand(BaseCommand):
     `solarian run-controller` first: a second controller on the relay would
     fight it. Pass the deployment the controller uses (-d <name>).
 
-    It brings up the project's controller without its agent and stops every
+    It brings up the project's controller without its agent or a window (so it
+    also runs over ssh on the robot's computer) and stops every
     skill its on_start started, such as driving and body language. If the robot
     has a voice module, its microphone is muted for the run so the robot does
     not answer itself. Then, for each gesture in the file's order, it prints
@@ -223,6 +224,9 @@ class PlayGesturesCommand(BaseCommand):
         controller_cfg = parse_with_friendly_errors(ControllerConfig, OmegaConf.to_container(cfg))
         controller_cfg.agent = None
         controller_cfg.record = False
+        # No window and no cbreak terminal: it runs headless (on the robot's
+        # computer too), and Ctrl+C reaches the handler below.
+        controller_cfg.ui = "null"
         controller = get_class(settings.CONTROLLER_CLASS)(controller_cfg)
         session = _Session(controller, planned, voice, say=bool(option("say", True)),
                            say_lead_s=float(option("say_lead_s", 1.0)), pause_s=float(option("pause_s", 2.0)))
